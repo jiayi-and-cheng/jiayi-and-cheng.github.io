@@ -1,0 +1,5 @@
+# Full-size photo originals stay local; only the web-sized copies in images/ are published.
+originals/
+
+# macOS clutter
+.DS_Store
