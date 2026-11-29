@@ -3,3 +3,6 @@ originals/
 
 # macOS clutter
 .DS_Store
+
+# VS Code workspace file
+jiayi-and-cheng.github.io.code-workspace
