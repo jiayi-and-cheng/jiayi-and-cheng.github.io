@@ -13,7 +13,7 @@ Plain static site, no build step: edit the HTML files directly. All links are re
 
 - `styles.css`: every style, shared by all pages
 - `script.js`: header show/hide on scroll, mobile menu, gallery lightbox
-- `fonts/`: self-hosted Google Fonts with their licenses (served from this site, so pages never wait on Google's servers, which are blocked in mainland China)
+- `fonts/`: self-hosted web fonts with their licenses
 - `images/`: web-sized images
 
 ## Preview locally
@@ -26,9 +26,15 @@ Then open http://localhost:8000/.
 
 ## Fonts
 
-Cormorant (headings), EB Garamond (body text), Cousine (story text) and Noto Sans SC (Chinese).
-`fonts/noto-sans-sc-subset.woff2` contains only the Chinese characters currently on the site. New Chinese characters still display, in the device's own Chinese font (PingFang, Microsoft YaHei), which looks nearly identical.
-To refresh the subset, download the font file referenced by `https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400&text=` followed by every Chinese character on the site.
+English: Cormorant (headings), EB Garamond (body text) and Cousine (story text), from Google Fonts.
+Chinese: LXGW WenKai (霞鹜文楷) v1.530 from https://github.com/lxgw/LxgwWenKai.
+
+`fonts/lxgw-wenkai-subset.woff` contains only the Chinese characters currently on the site. Any new Chinese character still displays, in the device's own Kai-style font (楷体), which looks similar.
+To refresh the subset, download `LXGWWenKai-Regular.ttf` from the project's releases and run, with every Chinese character on the site saved in `chars.txt`:
+
+```sh
+pyftsubset LXGWWenKai-Regular.ttf --text-file=chars.txt --flavor=woff --no-hinting --name-IDs='*' --output-file=fonts/lxgw-wenkai-subset.woff
+```
 
 ## Images
 
@@ -39,7 +45,7 @@ The current copies were made from the images on the old Squarespace site. To use
 | `images/` file                 | Source file                                |
 |--------------------------------|--------------------------------------------|
 | `hero.jpg`                     | WaterColor_Hero_updated.jpg                |
-| `venue-map.jpg`                | Venue Map_Guest.jpg                        |
+| `venue-map.jpg`                | Venue Map_Guest.jpg, with the "Welcome/ Cocktail" label edited to read "Welcome" (redo this edit on any replacement) |
 | `timeline-welcome.jpg`         | Cave_exterior_Watercolor.png               |
 | `timeline-wine-tasting.jpg`    | Cave_Watercolor.png                        |
 | `timeline-ceremony.jpg`        | Beringer watercolor.png                    |
